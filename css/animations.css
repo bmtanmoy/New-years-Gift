@@ -1,0 +1,32 @@
+@keyframes panel-in {
+  from { opacity: 0; transform: translate(-50%, -45%) scale(.97); filter: blur(8px); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: blur(0); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(26px) scale(.96); filter: blur(10px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes breathe { 50% { filter: brightness(1.18); } }
+@keyframes shake { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+
+.panel { animation: panel-in 1.3s cubic-bezier(.2, .7, .2, 1) both; }
+.panel.leaving {
+  animation: none; opacity: 0; pointer-events: none;
+  transform: translate(-50%, -50%) scale(1.08); filter: blur(10px);
+  transition: opacity .9s, transform 1.2s, filter .9s;
+}
+form.invalid { animation: shake .35s; }
+.reveal { opacity: 0; }
+.greeting.show .reveal { animation: rise 1.4s cubic-bezier(.2, .7, .2, 1) forwards; }
+.greeting.show .r1 { animation-delay: .1s; }
+.greeting.show .r2 { animation-delay: .9s; }
+.greeting.show .r2 bdi { animation: breathe 3.6s ease-in-out 2.4s infinite; }
+.greeting.show .r3 { animation-delay: 2.1s; }
+.greeting.show .r4 { animation-delay: 3.4s; }
+.greeting { transition: opacity .6s; }
+.greeting.leaving { opacity: 0; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .panel, .greeting.show .reveal, .greeting.show .r2 bdi, form.invalid { animation-duration: .01s; animation-delay: 0s; animation-iteration-count: 1; }
+  .panel.leaving { transition: opacity .4s; filter: none; transform: translate(-50%, -50%); }
+}
